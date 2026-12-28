@@ -13,15 +13,16 @@ app = FastAPI(title="Drug Consumption Prediction API")
 
 # Load model
 model = None
-if os.path.exists('data/best_model.pkl'):
-    model = joblib.load('data/best_model.pkl')
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'best_model.pkl')
+if os.path.exists(MODEL_PATH):
+    model = joblib.load(MODEL_PATH)
 
 class PredictionInput(BaseModel):
     Age: float
-    Gender: int
-    Education: int
-    Country: int
-    Ethnicity: int
+    Gender: float
+    Education: float
+    Country: float
+    Ethnicity: float
     Nscore: float
     Escore: float
     Oscore: float
@@ -43,7 +44,9 @@ def predict(input_data: PredictionInput):
         input_data.Age, input_data.Gender, input_data.Education,
         input_data.Country, input_data.Ethnicity, input_data.Nscore,
         input_data.Escore, input_data.Oscore, input_data.Ascore,
-        input_data.Cscore, input_data.Impulsive, input_data.SS
+        input_data.Cscore, input_data.Impulsive, input_data.SS,
+        (input_data.Nscore + input_data.Impulsive + input_data.SS) / 3,  # Personality_Risk
+        input_data.Age * input_data.Education                            # Age_Education
     ]])
     
     prediction = model.predict(features)[0]

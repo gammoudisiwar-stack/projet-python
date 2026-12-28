@@ -1,6 +1,8 @@
 # Data files
 data/*.npy
 data/*.pkl
+data/drug_news.csv
+mlflow.db
 *.pkl
 
 # MLflow

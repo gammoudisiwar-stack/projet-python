@@ -19,10 +19,13 @@ def main():
     
     if choice == '1':
         import scraping_
+        scraping_.main()
     elif choice == '2':
         import EDA
+        EDA.main()
     elif choice == '3':
         import preprocessing
+        preprocessing.main()
     elif choice == '4':
         print("Goodbye!")
     else:

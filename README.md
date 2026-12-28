@@ -43,16 +43,20 @@ Assurez-vous d'avoir le fichier `drug_consumption.data` dans le répertoire raci
 
 ### Option 1: Script Principal (Recommandé)
 ```bash
-python main.py
+python run.py          # pipeline complet
+python main_script.py  # menu
 ```
 
 ### Option 2: Exécution par Module
 ```bash
 # Scraping
-python scraping.py
+python scraping_.py
 
 # Exploration des données
-python data_exploration.py
+python EDA.py
+
+# Preprocessing
+python preprocessing.py
 
 # Modélisation
 python modeling.py
@@ -81,20 +85,17 @@ Puis ouvrez http://localhost:5000 dans votre navigateur.
 
 ```
 projet-python/
-├── main.py                          # Point d'entrée principal
-├── scraping.py                      # Module de scraping
-├── data_exploration.py              # Analyse exploratoire
-├── modeling.py                      # Modélisation et ML
-├── app.py                          # API FastAPI
-├── config.py                       # Configuration
-├── requirements.txt                # Dépendances
-├── drug_consumption.data          # Dataset principal
-├── data/                          # Données et résultats
-│   ├── *.png                     # Visualisations
-│   ├── *.csv                     # Données processées
-│   └── *.pkl                     # Modèles sauvegardés
-├── models/                        # Modèles entraînés
-└── mlruns/                       # Expériences MLflow
+├── run.py                 # Pipeline complet (EDA, preprocessing, modélisation)
+├── main_script.py         # Menu interactif
+├── scraping_.py           # Actualités (flux RSS Google News)
+├── EDA.py                 # Analyse exploratoire
+├── preprocessing.py       # Variables et découpage entraînement/test
+├── modeling.py            # Modèles de boosting et suivi MLflow
+├── app.py                 # API FastAPI
+├── check_files.py         # Vérification des fichiers générés
+├── requirements.txt       # Dépendances
+├── drug_consumption.data  # Dataset
+└── data/                  # Graphiques et fichiers générés
 ```
 
 ## 🛠️ Technologies Utilisées
@@ -137,12 +138,13 @@ Chaque modèle est évalué avec :
 
 ## 📝 Fichiers Générés
 
-- `data/demographic_distribution.png`: Distributions démographiques
-- `data/correlation_matrix.png`: Matrice de corrélation
-- `data/preprocessing_results.png`: Résultats du preprocessing
-- `data/modeling_results.png`: Comparaison des modèles
-- `data/final_model.pkl`: Meilleur modèle sauvegardé
-- `RAPPORT_FINAL.md`: Rapport complet du projet
+- `data/*.png` : graphiques
+- `data/*.npy`, `data/feature_names.pkl` : données préparées
+- `data/best_model.pkl` : meilleur modèle (mise à l'échelle incluse)
+- `data/drug_news.csv` : actualités collectées
+- `mlflow.db` : expériences MLflow
+
+L'API attend les valeurs encodées du dataset (nombres décimaux). Lancez `python run.py` avant de la démarrer.
 
 ## 🎯 Objectifs Pédagogiques
 

@@ -13,7 +13,7 @@ def check_files():
     
     # Fichiers attendus
     files_week1 = [
-        "data/demographic_distribution.png",
+        "data/demographic_features.png",
         "data/correlation_heatmap.png",
         "data/personality_boxplots.png",
         "data/cannabis_distribution.png"
@@ -24,7 +24,6 @@ def check_files():
         "data/X_test.npy",
         "data/y_train.npy",
         "data/y_test.npy",
-        "data/scaler.pkl",
         "data/feature_names.pkl",
         "data/preprocessing_results.png"
     ]
@@ -32,7 +31,7 @@ def check_files():
     files_week3 = [
         "data/best_model.pkl",
         "data/modeling_results.png",
-        "mlruns/"
+        "mlflow.db"
     ]
     
     # Vérification Semaine 1
@@ -78,9 +77,9 @@ def check_files():
     
     # Recommandations
     if week2_ok < len(files_week2):
-        print("⚠️  Lancez: python week2_preprocessing.py")
+        print("⚠️  Lancez: python preprocessing.py")
     if week3_ok < len(files_week3):
-        print("⚠️  Lancez: python week3_modeling.py")
+        print("⚠️  Lancez: python modeling.py")
     if total == total_expected:
         print("🎉 TOUT EST PRÊT! Projet complet!")
 

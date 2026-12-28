@@ -8,7 +8,7 @@ REM Verifier si git est initialise
 if not exist .git (
     echo Initialisation de Git...
     git init
-    git remote add origin https://github.com/HadilMhadhbi/projet-python.git
+    git remote add origin https://github.com/gammoudisiwar-stack/projet-python.git
 )
 
 echo.

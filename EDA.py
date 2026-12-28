@@ -3,6 +3,7 @@ EDA (Exploratory Data Analysis) - Week 1
 Drug Consumption Dataset Analysis
 """
 
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -73,6 +74,9 @@ def explore_data(df):
     print("\nEDA completed. Plots saved in 'data/' directory.")
     return df
 
+def main():
+    os.makedirs("data", exist_ok=True)
+    explore_data(load_data())
+
 if __name__ == "__main__":
-    df = load_data()
-    df = explore_data(df)
+    main()
